@@ -60,7 +60,7 @@ const main = async () => {
             ['security', ['default-keychain', '-s', keychainName]],
             ['security', ['unlock-keychain', '-p', keychainPassword, keychainName]],
             ['security', ['import', certificatePath, '-f', 'pkcs12', '-k', keychainName, '-P', certificatePassphrase, '-T', '/usr/bin/codesign', '-T', '/usr/bin/productsign', '-T', '/usr/bin/pkgbuild', '-T', '/usr/bin/productbuild', '-x' ]],
-            ['security', ['set-key-partition-list', '-S', 'apple-tool:,apple:', '-s', '-k', keychainPassword, keychainName]]
+            ['security', ['set-key-partition-list', '-S', 'apple-tool:,apple:', '-k', keychainPassword, keychainName]]
         ]
 
         for (const command of importCommands) {
